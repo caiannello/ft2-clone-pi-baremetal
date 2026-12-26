@@ -4,8 +4,8 @@ An experimental build target that runs ft2-clone without an operating system on 
 (or Pi 1). It uses [Circle](https://github.com/rsta2/circle) through
 [circle-stdlib](https://github.com/smuehlst/circle-stdlib), which are downloaded, not included.
 
-ft2-clone's own sources in `../src` are compiled unchanged. `circle/sdl_circle.cpp` implements
-the parts of the SDL2 API that ft2-clone uses, on top of Circle. The other build targets
+ft2-clone's own sources in `../src` are compiled unchanged. `circle/sdl_circle.cpp` and
+`circle/sdl_audio.cpp` implement the parts of the SDL2 API that ft2-clone uses, on top of Circle. The other build targets
 (CMake, the shell scripts, Visual Studio) are not affected.
 
 Status and plans: [PORTING_NOTES.md](PORTING_NOTES.md).
