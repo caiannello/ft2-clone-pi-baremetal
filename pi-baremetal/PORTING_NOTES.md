@@ -5,8 +5,9 @@ Status (2026-12-26): **milestones 1 and 2 work in QEMU.** The GUI renders and US
 is staged by `scripts/make-sdcard.sh`. **On the real Pi Zero** (owner test, 2026-12-26) the GUI shows over HDMI and
 responds to mouse clicks. The scaling (aspect-kept nearest-neighbour stretch) was confirmed good on the owner's monitor.
 Milestone 3 (audio output) works on the real Audio Injector Zero (owner test, 2026-12-26): XM and MOD playback,
-no glitches, responsive UI, keyboard note entry. Milestones 4 (audio input) and 5 (USB MIDI input) are written.
-Sampling was tested in QEMU, with silent input. Both are untested on hardware. See "Implementation notes".
+no glitches, responsive UI, keyboard note entry. Milestones 4 (audio input) and 5 (USB MIDI input) work in first
+owner tests on hardware: stereo sampling (no source connected yet) and notes from a Novation Launchkey Mini MK3.
+They still need thorough testing. See "Implementation notes".
 
 Target: Pi Zero v1.2 (BCM2835, one ARM1176JZF-S core at 1 GHz, VFPv2 FPU without NEON, 512 MB RAM),
 Audio Injector Zero sound card (WM8731S codec on I2S + I2C), HDMI output, USB keyboard, mouse and MIDI
@@ -60,22 +61,27 @@ Source edits originally expected in `src/` (as built, **none were needed**; see 
 
 The shim approach keeps the diff to `src/` small, so the port is easier to offer upstream or to keep as a fork that rebases cleanly.
 
-## Proposed layout (existing build targets untouched)
+## Layout (existing build targets untouched)
 
 ```
 pi-baremetal/
-  README.md              build & SD-card instructions
-  fetch-deps.sh          git clone --recursive circle-stdlib at a pinned tag (v21 = Circle Step 51.1.1),
-                         ./configure -r 1 (Pi 1/Zero), set Circle sysconfig options, make
-  Makefile               Circle-style (includes circle Rules.mk); compiles ../src/**/*.c except rtmidi/*.cpp
-  kernel.cpp/.h          CKernel: init USB/FS/sound/screen, run ft2 main() as a task
-  sdl_shim/SDL2/*.h      fake SDL2 headers
-  sdl_shim/*.cpp         shim implementation
-  wm8731soundcontroller.cpp/.h
-  boot-config/config.txt  template copied to the SD card root by make-sdcard.sh
+  README.md, PORTING_NOTES.md
+  Makefile                 Circle-style (includes Circle's Rules.mk); compiles ../src/**/*.c
+                           (not src/rtmidi/*.cpp) against the real SDL2 headers
+  circle/kernel.cpp/.h     CKernel: init USB, FAT file system, screen, log; runs ft2's main() as a task
+  circle/main.cpp          Circle entry point
+  circle/sdl_circle.cpp    SDL2 shim: video, input, timers, threads
+  circle/sdl_audio.cpp     SDL2 shim: audio output and capture over I2S
+  circle/wm8731.cpp/.h     WM8731 codec driver (I2C control)
+  circle/rtmidi_circle.cpp RtMidi C API over Circle's USB MIDI driver
+  circle/platform.h        interface between the kernel and the shim
+  compat/                  POSIX pieces newlib lacks (dirent d_type, fts, iconv, signal)
+  scripts/                 toolchain setup, circle-stdlib fetch and build (pinned to v21 =
+                           Circle Step 51.1.1), kernel build, SD card staging, QEMU run
+  boot-config/config.txt   template copied to the SD card root by make-sdcard.sh
 ```
-CMakeLists.txt, the shell scripts and the VS project stay as they are. Circle is fetched, not vendored.
-`for_claude/` and `build/` should not be committed. Add them to `.gitignore`, or delete `for_claude/` once the port has its own fetch script.
+CMakeLists.txt, the shell scripts and the VS project stay as they are. Circle is not vendored:
+`scripts/fetch-circle-stdlib.sh` clones it outside the repository.
 
 ## Hardware-specific notes
 
