@@ -1,0 +1,31 @@
+# ft2-clone, bare-metal build for the Raspberry Pi Zero / Pi 1 (Circle)
+
+arm_64bit=0
+kernel=kernel.img
+
+# HDMI: output even if the monitor is plugged in after power-on, without overscan borders
+hdmi_force_hotplug=1
+disable_overscan=1
+
+# ft2-clone draws a 640x400 image. The GPU stretches it to fill the monitor, keeping its
+# aspect ratio. Nearest-neighbour scaling keeps the pixels crisp (the default filter blurs).
+scaling_kernel=8
+
+# Picture options go in a file cmdline.txt next to this one: one line, options separated by
+# spaces, for example
+#   ft2margin=4 ft2scale=0
+#
+# ft2margin=P  If your monitor cuts off the edges of the picture (common with TVs and small HDMI
+#              screens), keep P percent free at each edge: try 3 to 5. Some monitors can also be
+#              told not to crop in their own menu: "Just Scan", "Screen Fit", "1:1" or "Overscan off".
+# ft2scale=N   For pixels that are all exactly the same size, use a whole scale factor instead
+#              of stretching, centered with black borders. 2x = 1280x800 needs a monitor at least
+#              800 lines tall; larger factors are reduced to fit. 0 (the default) stretches.
+# ft2input=S   Audio input (sampling) source on the Audio Injector: line (default), mic, or mic20
+#              (microphone with +20 dB boost).
+# ft2linein=N  Line input gain, 0..31: 23 (default) = 0 dB, each step 1.5 dB (31 = +12 dB).
+
+# Optional: a monitor mode that is an exact multiple of 640x400, so that there are no borders,
+# e.g. 1280x800 (DMT mode 28) or 1920x1200 (DMT mode 69). Uncomment if your monitor supports it.
+#hdmi_group=2
+#hdmi_mode=28
