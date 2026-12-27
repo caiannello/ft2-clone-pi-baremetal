@@ -42,7 +42,7 @@ Note the target system is as follows:
 
 Had one laying around! I intend to add support for the newer sound card from the Pi Shop, the [Raspberry Pi Codec Zero](https://www.raspberrypi.com/products/codec-zero/), since it has guaranteed availability through 2028. I've ordered one to test with.
 
-## Build Instructions
+## Build Instructions for Bare Metal Pi
 
 [Build Instructions are here.](https://github.com/caiannello/ft2-clone-pi-baremetal/tree/pi-zero-baremetal/pi-baremetal)
 
