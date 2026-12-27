@@ -1,7 +1,8 @@
 # ft2-clone-pi-baremetal
-This is an experimental, detached fork of 
-[8bitbusby's spectacular Fasttracker II clone for Windows/macOS/Linux](https://github.com/8bitbubsy/ft2-clone),
-which adds an additional build target for bare-metal (No OS) Raspberry Pi Zero with an WM8731 audio CODEC.
+This is an experimental, detached fork of 8bitbusby and Triton Productions' spectacular 
+[Fasttracker II clone](https://github.com/8bitbubsy/ft2-clone)
+for Windows/macOS/Linux, which adds an additional build target for bare-metal (No OS) 
+Raspberry Pi Zero with an WM8731 audio CODEC.
 
 [What is Fasttracker II? Read about it on Wikipedia.](https://en.wikipedia.org/wiki/FastTracker_2)
 
