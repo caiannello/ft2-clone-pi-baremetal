@@ -7,7 +7,12 @@ rtmidi: src\rtmidi\LICENSE.txt
 minivorbis: "src\smploaders\minivorbis license.txt"
 minimp3: "src\smploaders\minimp3 license.txt"
 miniflac: "src\smploaders\miniflac license.txt"
-SDL2: vs2019_project\ft2-clone\sdl\LICENSE.txt
+SDL2: vs2026_project\ft2-clone\sdl\LICENSE.txt
+
+Unofficial bare-metal Raspberry Pi port, by Craig Iannello (BSD 3-clause):
+pi-baremetal\LICENSE
+Third-party parts of the Raspberry Pi build (Circle etc.):
+pi-baremetal\THIRD_PARTY.md
 
 Graphics, except a few bitmaps: by Magnus Högdahl
 (CC BY-NC-SA 4.0):

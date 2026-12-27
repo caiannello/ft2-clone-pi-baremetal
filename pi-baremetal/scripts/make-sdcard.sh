@@ -26,6 +26,7 @@ rm -rf "$out"
 mkdir -p "$out/ft2"
 for f in $FW_FILES; do cp "$fwcache/$f" "$out/"; done
 cp "$here/build-hw/kernel.img" "$here/boot-config/config.txt" "$out/"
+"$here/scripts/copy-licenses.sh" "$out/LICENSES"
 echo "Put your modules, instruments and samples here." > "$out/ft2/README.txt"
 
 # raw image with the same contents

@@ -63,6 +63,14 @@ static bool getLine(char *output)
 
 	helpBufferPos += strLen;
 
+#ifdef FT2_PI_ISSUES // unofficial Raspberry Pi port (see pi-baremetal/): don't send its bugs to 8bitbubsy
+	if (strstr(output, "Please send me a mail") != NULL)
+	{
+		strcpy(output, ">@C002A: This is an unofficial port. Please report it at " FT2_PI_ISSUES
+		               " and not to the author of the FT2 clone.");
+	}
+#endif
+
 	return true;
 }
 

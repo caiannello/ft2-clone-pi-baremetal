@@ -1,7 +1,7 @@
 //
 // sdl_circle.cpp - the subset of the SDL2 API used by ft2-clone, implemented on Circle
 //
-// ft2-clone is compiled unchanged against the real SDL2 headers (from vs2026_project);
+// ft2-clone is compiled against the real SDL2 headers (from vs2026_project);
 // this file provides the functions behind them:
 //
 //  - video:   one fixed "window"; the 632x400 ARGB8888 texture is copied into a 640x400x32

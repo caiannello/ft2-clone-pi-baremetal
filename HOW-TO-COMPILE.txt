@@ -43,12 +43,14 @@ Compiled Windows/macOS binaries are always available at 16-bits.org/ft2.php
 
 
 == COMPILING FOR RASPBERRY PI ZERO / PI 1 (BARE METAL, EXPERIMENTAL) ==
+ This is an unofficial port. Please don't ask 8bitbubsy for help with it; use
+ github.com/caiannello/ft2-clone-pi-baremetal/issues instead.
  Runs without an operating system on a Raspberry Pi Zero (or Pi 1) with an
  Audio Injector Zero sound card (WM8731). Compiles on x86_64 Ubuntu/Debian,
  or on Windows under WSL2 with Ubuntu. The scripts download the ARM toolchain
  and the Circle library into your home folder (no root access needed).
  1. Install the following packages: git curl make
-    Then go to the "ft2-clone/pi-baremetal" folder
+    Then go to the "pi-baremetal" folder of this repository
  2. Download the ARM toolchain and SD card tools (only needed once):
     scripts/setup-toolchain.sh
  3. Download and build the Circle library (only needed once):

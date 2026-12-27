@@ -6,6 +6,11 @@
 #ifndef FT2_SDL_CIRCLE_CONFIG_H
 #define FT2_SDL_CIRCLE_CONFIG_H
 
+// Identifies this unofficial port in ft2's About screen and FAQ (src/ft2_about.c, src/ft2_help.c).
+// The port has its own version number; ft2-clone's version is PROG_VER_STR in src/ft2_header.h.
+#define FT2_PI_VERSION "pi-0.1"
+#define FT2_PI_ISSUES "github.com/caiannello/ft2-clone-pi-baremetal/issues"
+
 #define HAVE_LIBC	1
 #define HAVE_SYS_TYPES_H 1
 #define HAVE_STDIO_H	1

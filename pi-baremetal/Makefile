@@ -8,7 +8,7 @@
 # with --qemu for a build that runs in QEMU (-M raspi0), without it for real hardware.
 # The kernel image is written to $(BUILD)/kernel.img.
 #
-# ft2-clone's own sources (../src) are compiled unchanged, against the SDL2 headers that ship
+# ft2-clone's own sources (../src) are compiled as they are, against the SDL2 headers that ship
 # with the Visual Studio project; circle/sdl_circle.cpp implements the SDL functions they use.
 #
 

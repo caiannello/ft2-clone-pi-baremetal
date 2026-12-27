@@ -116,10 +116,10 @@ CMakeLists.txt, the shell scripts and the VS project stay as they are. Circle is
    `USB_MIDI_FIQ_COMPLETION`. Test with your controller behind your hub.
 4. **Cooperative scheduler.** A worker task that never yields (e.g. a long sample resample) freezes the UI, though not the audio.
    This is acceptable. Add yields only if needed.
-5. **Licensing (raise with the maintainer before upstreaming).** Circle is **GPLv3**. ft2-clone's code is BSD-3, which is fine
+5. **Licensing (current status: see [THIRD_PARTY.md](THIRD_PARTY.md)).** Circle is **GPLv3**. ft2-clone's code is BSD-3, which is fine
    inside a GPL binary. But most of the GUI graphics are **CC BY-NC-SA 4.0** (see LICENSES.txt). The NonCommercial
    clause may conflict with distributing a single GPLv3 Pi binary. Today's SDL builds are not affected, because SDL is zlib-licensed.
-   Not a technical blocker, but upstream may decline to ship Pi binaries.
+   Not a technical blocker.
 
 ## Development environment
 
@@ -164,6 +164,7 @@ CMakeLists.txt, the shell scripts and the VS project stay as they are. Circle is
 ## Implementation notes (as built)
 
 - ft2 compiles **unchanged** against the real SDL 2.32.10 headers in `vs2026_project/ft2-clone/sdl/include`.
+  (Since then, `ft2_about.c` and `ft2_help.c` have small `#ifdef` blocks that mark the Pi build as an unofficial port.)
   `circle/sdl_circle.cpp` implements the roughly 80 SDL functions ft2 uses. Platform gaps are filled from `compat/`:
   - `-include compat/sdl_circle_config.h` makes SDL.h pull in libc headers, as a desktop SDL_config.h does.
     It also disables SDL's `sizeof(enum)==sizeof(int)` ABI asserts. arm-none-eabi uses short enums like Circle and newlib,
