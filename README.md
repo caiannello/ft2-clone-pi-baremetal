@@ -33,11 +33,15 @@ An SD card image will be provided in the releases. Note the target system is as 
 
 I intend to add support for the newer sound card from the Pi Shop, since it has guaranteed availability through 2028.
 
-## Notes
+## Build Instructions
 
-### Porting
+[Build Instructions are here.](https://github.com/caiannello/ft2-clone-pi-baremetal/tree/pi-zero-baremetal/pi-baremetal)
 
-The original project relies on SDL2 and either a Windows or POSIX OS, but for this experiment, Claude has made us a shim to adapt all those OS and API calls to instead refer to the excellent [rsta/Circle](https://github.com/rsta2/circle) C++ bare metal programming environment for the Raspberry Pi.  
+## Project Notes
+
+### Porting Method
+
+The original ft2-clone project relies on the SDL2 libraries and either a Windows or POSIX OS, but for this experiment, Claude has made us a shim to adapt all those OS and API calls to instead refer to the excellent [rsta/Circle](https://github.com/rsta2/circle) C++ bare metal programming environment for the Raspberry Pi.  
 
 ### Why Bare Metal? Latency.
 
