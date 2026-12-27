@@ -54,7 +54,7 @@ The original ft2-clone project relies on the SDL2 libraries and either a Windows
 
 ### Why Bare Metal? Latency.
 
-Bare-metal was chosen to try to avoid the audio latency imposed on music software when running on an older architectures on top of a non-realtime OS' such as Linux or Windows. 
+Bare-metal was chosen to try to avoid the audio latency and stuttering experienced with non-realtime OS'es such as Linux or Windows, especially when running on an older CPU architectures. "Bare metal" means the whole CPU belongs to the Tracker, without spurious CPU-pegging background tasks, such as drive indexing, antivirus, software updates, Slack messages, etc., etc. 
 
 I think we've been somewhat successful in this regard, since the latency when playing notes seems (to me) no worse than good old MSDOS days, even on a Pi Zero!
 
