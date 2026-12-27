@@ -6,7 +6,7 @@ Raspberry Pi Zero with an WM8731 audio CODEC.
 
 [What is Fasttracker II? Read about it on Wikipedia.](https://en.wikipedia.org/wiki/FastTracker_2)
 
-(Please see the original project for official releases, screenshots, features, and instructions.)
+(Please see the [original project](https://github.com/8bitbubsy/ft2-clone) for official releases, screenshots, features, and instructions.)
 
 ## Why Detached Fork?
 
