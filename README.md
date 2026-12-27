@@ -3,10 +3,25 @@ This is an experimental, detached fork of
 [8bitbusby's spectacular Fasttracker II clone for Windows/macOS/Linux](https://github.com/8bitbubsy/ft2-clone),
 which adds an additional build target for bare-metal (No OS) Raspberry Pi Zero with an WM8731 audio CODEC.
 
-(Please see the original project for screenshots, features, and instructions.)
+[What is Fasttracker II? Read about it on Wikipedia.](https://en.wikipedia.org/wiki/FastTracker_2)
+
+(Please see the original project for official releases, screenshots, features, and instructions.)
+
+## Why Detached Fork?
 
 This experiment was made using Anthropic Claude, which clashes with the sensibilities of the
-original hand-crafted project, and so will be kept here in it's own little corner.
+original hand-crafted project, and so will be kept here in it's own little corner. 
+
+It's working pretty well for me so for, though, and I thought other might want to run the best tracker 
+ever created on a Pi Zero!
+
+## Features
+
+  - XM and MOD playback
+  - USB Keyboard, Mouse, MIDI Controller
+  - Low-Latency live play via MIDI Controller and/or Keyboard
+  - Sound sampling to make new instruments in the tracker
+  - FAT32 SD card for firmware, song, and instrument storage
 
 ## Releases
 
