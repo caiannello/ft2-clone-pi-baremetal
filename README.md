@@ -38,7 +38,9 @@ Note the target system is as follows:
   - Raspberry Pi Zero v1.2
   - Audio Injector Zero (bidirectional sound card)
 
-I intend to add support for the newer sound card from the Pi Shop, the [Raspberry Pi Codec Zero](https://www.raspberrypi.com/products/codec-zero/), since it has guaranteed availability through 2028.
+### Why that old sound card?
+
+Had one laying around! I intend to add support for the newer sound card from the Pi Shop, the [Raspberry Pi Codec Zero](https://www.raspberrypi.com/products/codec-zero/), since it has guaranteed availability through 2028. I have one on order to test with.
 
 ## Build Instructions
 
