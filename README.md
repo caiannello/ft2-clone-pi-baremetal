@@ -32,3 +32,20 @@ An SD card image will be provided in the releases. Note the target system is as 
   - Audio Injector Zero (bidirectional sound card)
 
 I intend to add support for the newer sound card from the Pi Shop, since it has guaranteed availability through 2028.
+
+## Notes
+
+### Porting
+
+The original project relies on SDL2 and either a Windows or POSIX OS, but for this experiment, Claude has made us a shim to adapt all those OS and API calls to instead refer to the excellent [rsta/Circle](https://github.com/rsta2/circle) C++ bare metal programming environment for the Raspberry Pi.  
+
+### Why Bare Metal? Latency.
+
+Bare-metal was chosen to try to avoid the audio latency imposed on music software when running on an older architectures on top of a non-realtime OS' such as Linux or Windows. 
+
+I think we've been somewhat successful in this regard, since the latency when playing notes seems (to me) no worse than good old MSDOS days, even on a Pi Zero!
+
+### CPU Usage On Pi Zero v1.2
+
+Some of the Audio interpolation methods, such as Sinc-16, chew up a lot of CPU, and on a 24-channel song with Sinc-8, the o-scopes drop down into single-digit framerates, but the playback continues smoothly. Interpolation method can be changed in the config screen, and Linear or None result in a smooth-as silk UI for me, for the same 24-channel XM modules. (I haven't tried a 32-channel song yet.)
+
