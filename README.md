@@ -15,13 +15,13 @@ original hand-crafted project, and so will be kept here in it's own little corne
 It's working pretty well for me so far, though, and I thought others might want to run 
 the best tracker ever created on a Pi Zero!
 
-## Features
+## Features (Thanks Triton and 8bitbusby!)
 
   - XM and MOD playback
   - USB Keyboard, Mouse, MIDI Controller
   - Low-Latency live play via MIDI Controller and/or Keyboard
   - Sound sampling to make new instruments in the tracker
-  - FAT32 SD card for firmware, song, and instrument storage
+  - FAT32 SD card for firmware, song, and instrument transfer/storage
 
 ## Releases
 
