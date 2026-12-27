@@ -12,8 +12,8 @@ which adds an additional build target for bare-metal (No OS) Raspberry Pi Zero w
 This experiment was made using Anthropic Claude, which clashes with the sensibilities of the
 original hand-crafted project, and so will be kept here in it's own little corner. 
 
-It's working pretty well for me so for, though, and I thought other might want to run the best tracker 
-ever created on a Pi Zero!
+It's working pretty well for me so far, though, and I thought others might want to run 
+the best tracker ever created on a Pi Zero!
 
 ## Features
 
