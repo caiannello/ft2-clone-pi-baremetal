@@ -60,7 +60,7 @@ I think we've been somewhat successful in this regard, since the latency when pl
 
 ### CPU Usage On Pi Zero v1.2
 
-Some of the Audio interpolation methods, such as Sinc-16, chew up a lot of CPU, and on a 24-channel song with Sinc-8, the o-scopes drop down into single-digit framerates, but the playback continues smoothly. Interpolation method can be changed in the config screen, and Linear or None result in a smooth-as silk UI for me, for the same 24-channel XM modules. (I haven't tried a 32-channel song yet.)
+Some of the Audio interpolation methods, such as Sinc-16, chew up a lot of CPU, and on a 28-channel song with Sinc-8, the o-scopes drop down into single-digit framerates, but the playback continues smoothly. Interpolation method can be changed in the config screen, and Quadratic, Linear, or None result in a smooth-as silk UI for me, for the same 28-channel XM module. (I haven't tried a 32-channel song yet.)
 
 ## Credits
 
